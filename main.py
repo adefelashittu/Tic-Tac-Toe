@@ -59,7 +59,7 @@ class TicTacToe:
             return
 
         if self.mode == "single" and self.current_player != self.human:
-            return  # Prevent user from playing during computer's turn
+            return 
 
         self.make_move(index)
 
@@ -80,7 +80,6 @@ class TicTacToe:
             self.reset_game()
         else:
             if self.mode == "single":
-                # Always return to human's turn after computer
                 self.current_player = self.human
             else:
                 self.current_player = "O" if self.current_player == "X" else "X"

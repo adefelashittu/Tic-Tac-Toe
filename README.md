@@ -16,3 +16,12 @@ A simple version of my favourite childhood game commonly known as "X and O" (Tic
 ## ▶️ Run the Game
 ```bash
 python main.py
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Author
+
+**Adefela Shittu**: [GitHub](https://github.com/adefelashittu) · [LinkedIn](https://www.linkedin.com/in/adefela-shittu) · [Portfolio](https://adefela-portfolio.netlify.app)

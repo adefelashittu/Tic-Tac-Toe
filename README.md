@@ -1,5 +1,7 @@
 # Tic Tac Toe (Python + Tkinter)
 
+[![Tests](https://github.com/adefelashittu/Tic-Tac-Toe/actions/workflows/tests.yml/badge.svg)](https://github.com/adefelashittu/Tic-Tac-Toe/actions/workflows/tests.yml)
+
 A desktop version of my favourite childhood game, known in Nigeria as "X and O".
 
 ## Features
@@ -18,7 +20,9 @@ A desktop version of my favourite childhood game, known in Nigeria as "X and O".
 ## Run the game
 
 ```bash
-python main.py
+git clone https://github.com/adefelashittu/Tic-Tac-Toe.git
+cd Tic-Tac-Toe
+python3 main.py
 ```
 
 ## Run the tests
@@ -26,7 +30,7 @@ python main.py
 The game logic (win detection and the computer's move choice) is kept separate from the window code, so it can be tested on its own:
 
 ```bash
-python -m unittest discover -s tests
+python3 -m unittest discover -s tests
 ```
 
 ## License

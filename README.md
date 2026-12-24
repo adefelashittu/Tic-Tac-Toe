@@ -15,7 +15,7 @@ A desktop version of my favourite childhood game, known in Nigeria as "X and O".
 ## Requirements
 
 - Python 3.8 or later
-- Tkinter (included with most Python installs)
+- Tkinter (included with most Python installs; on Debian or Ubuntu run `sudo apt install python3-tk`, with Homebrew `brew install python-tk`)
 
 ## Run the game
 
@@ -32,6 +32,8 @@ The game logic (win detection and the computer's move choice) is kept separate f
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+The tests also drive the window to check turn handling: no extra clicks while the computer moves, and no leftover computer move after a round ends or the mode changes. Those are skipped on a machine with no display.
 
 ## License
 

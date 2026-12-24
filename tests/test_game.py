@@ -1,5 +1,8 @@
+import tkinter as tk
 import unittest
+from unittest import mock
 
+import main
 from main import best_move, is_full, winner, winning_line
 
 
@@ -37,6 +40,54 @@ class ComputerMoveTests(unittest.TestCase):
 
     def test_full_board(self):
         self.assertIsNone(best_move(board("XOXXOOOXX"), "O", "X"))
+
+
+class TurnTests(unittest.TestCase):
+    """The window's turn handling, with the computer's delay and the pop-up under our control."""
+
+    def setUp(self):
+        try:
+            self.root = tk.Tk()
+        except tk.TclError:
+            self.skipTest("no display")
+        self.addCleanup(self.root.destroy)
+        popup = mock.patch.object(main.messagebox, "showinfo")
+        self.showinfo = popup.start()
+        self.addCleanup(popup.stop)
+        self.game = main.TicTacToe(self.root)
+
+    def test_second_click_is_ignored_while_the_computer_thinks(self):
+        self.game.start_game("single")
+        self.game.on_click(0)
+        self.game.on_click(1)
+        self.assertEqual(self.game.board, board("X........"))
+        self.game.computer_move()
+        self.assertEqual(self.game.board, board("X...O...."))
+
+    def test_winning_round_scores_once_and_leaves_no_computer_move(self):
+        self.game.start_game("single")
+        self.game.board = board("XX.OO....")
+        self.game.on_click(2)
+        self.showinfo.assert_called_once_with("Game Over", "You win!")
+        self.assertEqual(self.game.scores, {"X": 1, "O": 0, "Tie": 0})
+        self.assertEqual(self.game.board, board("........."))
+        self.assertIsNone(self.game.pending)
+
+    def test_changing_mode_cancels_the_computer_move(self):
+        self.game.COMPUTER_DELAY_MS = 1
+        self.game.start_game("single")
+        self.game.on_click(0)
+        self.game.create_mode_selector()
+        self.game.start_game("two")
+        self.root.after(50, self.root.quit)
+        self.root.mainloop()  # long enough for a leftover move to land
+        self.assertEqual(self.game.board, board("........."))
+
+    def test_two_players_alternate(self):
+        self.game.start_game("two")
+        for square in (0, 4, 8):
+            self.game.on_click(square)
+        self.assertEqual(self.game.board, board("X...O...X"))
 
 
 if __name__ == "__main__":
